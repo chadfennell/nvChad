@@ -7,7 +7,7 @@
 ## Plugins
 
 ### Completion
-- **blink.cmp** — with `hex-cmp` provider for Elixir hex package completions
+- **blink.cmp** — with `hex-cmp` provider for Elixir hex package completions; auto-show disabled (manual trigger only via `<C-Space>`)
 
 ### Git
 - **lazygit.nvim** — in-editor LazyGit (`<leader>lg`)
@@ -49,7 +49,7 @@
 
 | Key | Mode | Action |
 |-----|------|--------|
-| `;` | normal | enter command mode (`:`) |
+| `;` | normal | repeat `f`/`F`/`t`/`T` (restored from NvChad's `:` override) |
 | `jk` | insert | escape |
 | `j` / `k` | visual | move selected lines down/up |
 | `<leader>lg` | normal | open LazyGit |
