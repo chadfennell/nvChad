@@ -76,6 +76,38 @@ return {
       });
     end
   },
+  {
+    "nvim-treesitter/nvim-treesitter",
+    lazy = false,
+    build = ":TSUpdate",
+  },
+
+  {
+    "echasnovski/mini.ai",
+    lazy = false,
+    dependencies = "nvim-treesitter/nvim-treesitter-textobjects",
+    config = function()
+      local ai = require("mini.ai")
+      local spec = ai.gen_spec.treesitter
+      ai.setup {
+        custom_textobjects = {
+          f = spec({ a = "@function.outer", i = "@function.inner" }),
+          a = spec({ a = "@parameter.outer", i = "@parameter.inner" }),
+        },
+      }
+    end,
+  },
+
+  {
+    "matze/vim-move",
+    keys = {
+      { "<A-j>", "<Plug>MoveLineDown", mode = "n" },
+      { "<A-k>", "<Plug>MoveLineUp", mode = "n" },
+      { "<A-j>", "<Plug>MoveBlockDown", mode = "v" },
+      { "<A-k>", "<Plug>MoveBlockUp", mode = "v" },
+    },
+  },
+
   -- test new blink
   -- { import = "nvchad.blink.lazyspec" },
 

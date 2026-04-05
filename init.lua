@@ -69,7 +69,5 @@ vim.g.clipboard = {
 }
 
 vim.opt.number = true
-vim.keymap.set("v", "j", ":m '>+1<cr>gv=gv", { noremap = true })
-vim.keymap.set("v", "k", ":m '<-2<CR>gv=gv", { noremap = true })
 vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
 vim.keymap.set('n', '<leader>gh', '<cmd>GrugFar<cr>', { desc = 'Search and Replace' })
