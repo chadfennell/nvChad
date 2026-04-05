@@ -16,6 +16,22 @@ local lazy_config = require "configs.lazy"
 -- load plugins
 require("lazy").setup({
   {
+    'saghen/blink.cmp',
+    dependencies = {
+      'dbernheisel/hex-cmp',
+    },
+    opts = {
+      sources = {
+        per_filetype = {
+          elixir = { inherit_defaults = true, 'hex' },
+        },
+        providers = {
+          hex = { name = "hex", module = "hex_cmp", async = true },
+        },
+      },
+    },
+  },
+  {
     "NvChad/NvChad",
     lazy = false,
     branch = "v2.5",
@@ -35,3 +51,22 @@ require "autocmds"
 vim.schedule(function()
   require "mappings"
 end)
+
+-- Customizations --
+vim.g.clipboard = {
+  name = 'OSC 52',
+  copy = {
+    ['+'] = require('vim.ui.clipboard.osc52').copy('+'),
+    ['*'] = require('vim.ui.clipboard.osc52').copy('*'),
+  },
+  paste = {
+    ['+'] = require('vim.ui.clipboard.osc52').paste('+'),
+    ['*'] = require('vim.ui.clipboard.osc52').paste('*'),
+  },
+}
+
+vim.opt.number = true
+vim.keymap.set("v", "j", ":m '>+1<cr>gv=gv", { noremap = true })
+vim.keymap.set("v", "k", ":m '<-2<CR>gv=gv", { noremap = true })
+vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
+vim.keymap.set('n', '<leader>gh', '<cmd>GrugFar<cr>', { desc = 'Search and Replace' })
