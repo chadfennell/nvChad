@@ -21,6 +21,9 @@ require("lazy").setup({
       'dbernheisel/hex-cmp',
     },
     opts = {
+      completion = {
+        menu = { auto_show = false },
+      },
       sources = {
         per_filetype = {
           elixir = { inherit_defaults = true, 'hex' },
