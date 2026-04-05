@@ -59,6 +59,10 @@
 | `<space>em` | visual | ElixirExpandMacro |
 | `Alt-j` / `Alt-k` | normal/visual | move line/block (vim-move) |
 
+## Keyboard (Keychron)
+
+- Second layer: `Fn + f` = `ESC`
+
 ## Options
 
 - `vim.opt.number = true` — line numbers enabled

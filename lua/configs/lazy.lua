@@ -3,10 +3,18 @@ return {
   install = { colorscheme = { "nvchad" } },
 
   {
-    'nvim-treesitter/nvim-treesitter',
+    "nvim-treesitter/nvim-treesitter",
     lazy = false,
-    build = ':TSUpdate'
-  },  -- ADD THIS COMMA
+    build = ":TSUpdate",
+    config = function()
+      require("nvim-treesitter.configs").setup {
+        ensure_installed = { "elixir", "heex" },
+        highlight = {
+          enable = true,
+        },
+      }
+    end,
+  },
 
   {
     "nvim-treesitter/nvim-treesitter-textobjects",
@@ -19,7 +27,7 @@ return {
             lookahead = true,
             keymaps = {
               af = "@function.outer",
-              ["if"] = "@function.inner", 
+              ["if"] = "@function.inner",
               ap = "@parameter.outer",
               ip = "@parameter.inner",
             },
@@ -38,22 +46,6 @@ return {
       { "<A-k>", "<Plug>MoveBlockUp", mode = "v" },
     },
   },
-
-
-
-  {
-    "nvim-treesitter/nvim-treesitter",
-    build = ":TSUpdate",
-    event = { "BufReadPre", "BufNewFile" },
-    config = function()
-      require("nvim-treesitter.configs").setup {
-        ensure_installed = { "elixir", "heex" },
-        highlight = {
-          enable = true,
-        },
-      }
-    end,
-  },  -- ADD THIS COMMA
 
   ui = {
     icons = {
