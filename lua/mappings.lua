@@ -21,6 +21,7 @@ map("n", "<leader>gd", function()
   require("gitsigns").diffthis()
 end, { desc = "Git diff buffer (toggle)" })
 map("n", "<leader>gp", "<cmd>Gitsigns preview_hunk<cr>", { desc = "Git preview hunk" })
+map("n", "<leader>gu", "<cmd>Gitsigns undo_stage_hunk<cr>", { desc = "Git unstage hunk" })
 map("i", "jk", "<ESC>")
 
 -- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
