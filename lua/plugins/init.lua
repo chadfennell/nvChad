@@ -108,6 +108,40 @@ return {
     },
   },
 
+  {
+    "nvim-tree/nvim-tree.lua",
+    opts = function(_, opts)
+      local function pick_window()
+        local wins = vim.tbl_filter(function(w)
+          return vim.api.nvim_win_get_config(w).relative == ""
+            and vim.bo[vim.api.nvim_win_get_buf(w)].filetype ~= "NvimTree"
+        end, vim.api.nvim_tabpage_list_wins(0))
+        if #wins <= 1 then return wins[1] end
+
+        local chars = "asdfghjkl"
+        local map, saved = {}, {}
+        for i, w in ipairs(wins) do
+          local c = chars:sub(i, i)
+          map[c] = w
+          saved[w] = vim.wo[w].winbar
+          vim.wo[w].winbar = "%#IncSearch#  " .. c .. "  %*"
+        end
+        vim.cmd("redraw")
+        local ok, ch = pcall(vim.fn.getcharstr)
+        for w, v in pairs(saved) do vim.wo[w].winbar = v end
+        return ok and map[ch] or nil
+      end
+
+      opts.actions = opts.actions or {}
+      opts.actions.open_file = opts.actions.open_file or {}
+      opts.actions.open_file.window_picker = {
+        enable = true,
+        picker = pick_window,
+      }
+      return opts
+    end,
+  },
+
   -- test new blink
   -- { import = "nvchad.blink.lazyspec" },
 
