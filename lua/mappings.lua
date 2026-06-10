@@ -4,10 +4,13 @@ require "nvchad.mappings"
 
 local map = vim.keymap.set
 map("n", ";", ";", { desc = "Repeat f/F/t/T" })
+map("n", '"', '"', { desc = "Register prefix" })
+map("n", "<leader>w", "<cmd>w<cr>", { desc = "Save file" })
 
 map("n", "<C-d>", "<C-d>zz", { desc = "Half page down and center" })
 map("n", "<C-u>", "<C-u>zz", { desc = "Half page up and center" })
 map("n", "<leader>fs", "<cmd>Telescope treesitter<cr>", { desc = "Find symbols" })
+map("n", "<leader>fo", "<cmd>Telescope oldfiles<cr>", { desc = "Find oldfiles" })
 map("n", "<leader>gd", function()
   -- find and close any gitsigns diff buffer
   for _, win in ipairs(vim.api.nvim_list_wins()) do
