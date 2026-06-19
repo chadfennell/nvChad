@@ -7,9 +7,35 @@ return {
 
   -- These are some examples, uncomment them if you want to see them work!
   {
+    "williamboman/mason.nvim",
+    opts = {
+      ensure_installed = {
+        "gopls",
+      },
+    },
+  },
+  {
     "neovim/nvim-lspconfig",
     config = function()
       require "configs.lspconfig"
+    end,
+  },
+  {
+    "mfussenegger/nvim-dap",
+  },
+  {
+    "dreamsofcode-io/nvim-dap-go",
+    ft = "go",
+    dependencies = "mfussenegger/nvim-dap",
+    config = function(_, opts)
+      require("dap-go").setup(opts)
+    end
+  },
+  {
+    "olexsmir/gopher.nvim",
+    ft = "go",
+    build = function()
+      vim.cmd [[silent! GoInstallDeps]]
     end,
   },
   {
@@ -80,6 +106,11 @@ return {
     "nvim-treesitter/nvim-treesitter",
     lazy = false,
     build = ":TSUpdate",
+    opts = {
+      ensure_installed = {
+        "vim", "lua", "vimdoc", "html", "css", "go", "gomod", "gowork",
+      },
+    },
   },
 
   {
@@ -142,17 +173,5 @@ return {
     end,
   },
 
-  -- test new blink
-  -- { import = "nvchad.blink.lazyspec" },
-
-  -- {
-    -- 	"nvim-treesitter/nvim-treesitter",
-    -- 	opts = {
-      -- 		ensure_installed = {
-        -- 			"vim", "lua", "vimdoc",
-        --      "html", "css"
-        -- 		},
-        -- 	},
-        -- },
-      }
+}
 
