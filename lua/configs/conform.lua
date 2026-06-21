@@ -4,7 +4,7 @@ local options = {
     elixir = { "mix" },
     heex = { "mix" },
     eelixir = { "mix" },
-    go = { "gofumpt", "goimports_reviser", "golines" },
+    go = { "gofumpt", "golines" },
     -- css = { "prettier" },
     -- html = { "prettier" },
   },
@@ -17,11 +17,6 @@ local options = {
     },
     gofumpt = {
       command = "gofumpt",
-      stdin = true,
-    },
-    goimports_reviser = {
-      command = "goimports-reviser",
-      args = { "-rm-unused" },
       stdin = true,
     },
     golines = {
