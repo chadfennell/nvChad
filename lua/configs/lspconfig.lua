@@ -1,6 +1,6 @@
 require("nvchad.configs.lspconfig").defaults()
 
-local servers = { "html", "cssls", "gopls" }
+local servers = { "html", "cssls", "gopls", "ts_ls" }
 vim.lsp.enable(servers)
 
 local util = require("lspconfig.util")

@@ -25,6 +25,44 @@ map("n", "<leader>gd", function()
 end, { desc = "Git diff buffer (toggle)" })
 map("n", "<leader>gp", "<cmd>Gitsigns preview_hunk<cr>", { desc = "Git preview hunk" })
 map("n", "<leader>gu", "<cmd>Gitsigns undo_stage_hunk<cr>", { desc = "Git unstage hunk" })
+map("n", "<leader>gb", function()
+  local line = vim.fn.line(".")
+  local file = vim.fn.expand("%:p")
+  local blame = vim.fn.systemlist({ "git", "blame", "-L", line .. "," .. line, "--porcelain", file })
+  local sha = blame[1] and blame[1]:match("^(%x+)")
+  if not sha or sha:match("^0+$") then
+    vim.notify("No commit found for this line", vim.log.levels.WARN)
+    return
+  end
+
+  local show = vim.fn.systemlist({ "git", "show", sha })
+  local buf = vim.api.nvim_create_buf(false, true)
+  vim.api.nvim_buf_set_lines(buf, 0, -1, false, show)
+  vim.bo[buf].filetype = "git"
+  vim.bo[buf].modifiable = false
+  vim.bo[buf].bufhidden = "wipe"
+
+  local width = math.floor(vim.o.columns * 0.8)
+  local height = math.floor(vim.o.lines * 0.8)
+  vim.api.nvim_open_win(buf, true, {
+    relative = "editor",
+    width = width,
+    height = height,
+    row = math.floor((vim.o.lines - height) / 2),
+    col = math.floor((vim.o.columns - width) / 2),
+    style = "minimal",
+    border = "rounded",
+  })
+  vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = buf, silent = true })
+  vim.keymap.set("n", "<Esc>", "<cmd>close<cr>", { buffer = buf, silent = true })
+end, { desc = "Git blame line (full commit, scrollable)" })
+map("n", "<leader>go", function()
+  local rev = vim.fn.input("Revision: ", "HEAD~1")
+  if rev == "" then
+    return
+  end
+  require("gitsigns").show(rev)
+end, { desc = "Git show revision (read-only)" })
 map("i", "jk", "<ESC>")
 
 map("n", "<leader>db", function()

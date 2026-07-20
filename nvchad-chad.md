@@ -71,6 +71,8 @@
 | `<leader>gd` | normal | git diff buffer (toggle) |
 | `<leader>gp` | normal | git preview hunk |
 | `<leader>gu` | normal | git unstage hunk |
+| `<leader>gb` | normal | git blame line (full commit, scrollable float — `q`/`Esc` to close) |
+| `<leader>go` | normal | git show revision (read-only, prompts for revision) |
 | `<leader>db` | normal | toggle breakpoint (DAP) |
 | `<leader>dus` | normal | open DAP scopes sidebar |
 | `<leader>dgt` | normal | debug Go test |
