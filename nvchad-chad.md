@@ -11,6 +11,7 @@
 
 ### Git
 - **lazygit.nvim** — in-editor LazyGit (`<leader>lg`)
+- **diffview.nvim** — tabbed diff of working tree / revisions and file history (`<leader>gv`, `<leader>gf`, `<leader>gF`)
 
 ### Search & Replace
 - **grug-far.nvim** — project-wide search and replace (`<leader>gh`)
@@ -73,6 +74,9 @@
 | `<leader>gu` | normal | git unstage hunk |
 | `<leader>gb` | normal | git blame line (full commit, scrollable float — `q`/`Esc` to close) |
 | `<leader>go` | normal | git show revision (read-only, prompts for revision) |
+| `<leader>gv` | normal | Diffview open/close (toggle) |
+| `<leader>gf` | normal | Diffview history of current file |
+| `<leader>gF` | normal | Diffview history of branch |
 | `<leader>db` | normal | toggle breakpoint (DAP) |
 | `<leader>dus` | normal | open DAP scopes sidebar |
 | `<leader>dgt` | normal | debug Go test |

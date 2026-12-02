@@ -60,6 +60,33 @@ return {
     },
   },
   {
+    "sindrets/diffview.nvim",
+    cmd = {
+      "DiffviewOpen",
+      "DiffviewClose",
+      "DiffviewToggleFiles",
+      "DiffviewFocusFiles",
+      "DiffviewRefresh",
+      "DiffviewFileHistory",
+    },
+    keys = {
+      {
+        "<leader>gv",
+        function()
+          if next(require("diffview.lib").views) == nil then
+            vim.cmd("DiffviewOpen")
+          else
+            vim.cmd("DiffviewClose")
+          end
+        end,
+        desc = "Diffview open/close (toggle)",
+      },
+      { "<leader>gf", "<cmd>DiffviewFileHistory %<cr>", desc = "Diffview current file history" },
+      { "<leader>gF", "<cmd>DiffviewFileHistory<cr>", desc = "Diffview branch history" },
+    },
+    opts = {},
+  },
+  {
     "elixir-tools/elixir-tools.nvim",
     version = "*",
     event = { "BufReadPre", "BufNewFile" },
